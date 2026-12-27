@@ -2,6 +2,10 @@
 
 ### Low-weight-Universal-Music-8
 
+<h1 align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Arial&weight=900&size=30&duration=1&pause=999999&color=00FF00&center=true&vCenter=true&width=900&lines=LUM8+Will+get+a+new+update+soon+that+is+faster%2C+smaller+and+better!" />
+</h1>
+
 **Alias:** NEON · **Project release:** 5.0
 
 LUM8 is an audio codec that reduces PCM audio size using adaptive differential encoding. It includes a Python encoder and decoder, several lossy presets, and a PCM16 lossless coding mode.
