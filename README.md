@@ -12,11 +12,13 @@ LUM8 is an audio codec written in C++17 with four lossy presets and a lossless m
 
 | Preset | Average bitrate | Use |
 |---|---|---|
+| `lossless` | varies | Bit-exact for 16-bit PCM |
 | `high` (default) | 256 kbit/s | Best lossy quality |
 | `medium` | 192 kbit/s | Everyday listening |
 | `low` | 128 kbit/s | Small files |
 | `nano` | 64 kbit/s | Smallest files, audible losses |
-| `lossless` | varies | Bit-exact for 16-bit PCM |
+
+Best quality: lossless. Next best: high (suits most music). Medium is fine with minor quality loss. Low and nano are best for speech, though they also handle string-based classical and ambience very well.
 
 `--kbps` overrides the average bitrate of a lossy preset. Lossy presets resample sources above 48 kHz to 44.1 kHz unless `--rate 0` is given. LUM8 stores **16-bit** audio: a 24-bit source is reduced to 16 bits, also in `lossless`.
 
