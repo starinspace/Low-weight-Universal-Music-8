@@ -1,0 +1,25 @@
+cmake_minimum_required(VERSION 3.16)
+project(LUM8 VERSION 6.0 LANGUAGES C CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+find_package(Threads REQUIRED)
+if(NOT MSVC)
+  add_compile_options(-funroll-loops -fcx-limited-range -fno-math-errno -fno-trapping-math)
+endif()
+
+add_library(lum8core OBJECT src/lossy.cpp src/lossless.cpp src/container.cpp)
+set_target_properties(lum8core PROPERTIES POSITION_INDEPENDENT_CODE ON)
+
+add_executable(lum8 cli/main.cpp cli/compare.cpp $<TARGET_OBJECTS:lum8core>)
+target_link_libraries(lum8 PRIVATE Threads::Threads)
+
+add_library(lum8codec SHARED src/api.cpp $<TARGET_OBJECTS:lum8core>)
+target_compile_definitions(lum8codec PRIVATE LUM8_BUILD_DLL)
+target_include_directories(lum8codec PUBLIC include)
+target_link_libraries(lum8codec PRIVATE Threads::Threads)
+
+install(TARGETS lum8 lum8codec RUNTIME DESTINATION bin LIBRARY DESTINATION lib ARCHIVE DESTINATION lib)
+install(FILES include/lum8_api.h DESTINATION include)
